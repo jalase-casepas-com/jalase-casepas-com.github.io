@@ -75,6 +75,16 @@ dialog .top{display:flex;align-items:center;margin-bottom:12px}dialog h2{flex:1}
 .sw{display:grid;grid-template-columns:1fr 30px;gap:12px;align-items:center;color:var(--ink);font-size:17px;cursor:pointer}.sw input{width:26px;height:26px;min-height:0;accent-color:var(--act)}
 @media(min-width:700px){dialog{border-radius:20px;margin:auto}#steps button{font-size:18px}}
 @media print{#head,#steps,#note,.noprint,.x{display:none!important}main{padding:0}}
+/* گوشی: صفحهٔ کوتاه، گوشی خوابیده و بریدگی بالای صفحه */
+#title{text-overflow:ellipsis}#ctl:not(:has(>:not([hidden]))){display:none}body:has(dialog[open]){overflow:hidden}
+main:has(>#p-rec:not([hidden])){padding-bottom:0}#p-rec{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+#head,#note,main>section,#steps{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+dialog .top{position:sticky;top:-20px;z-index:2;background:var(--bg);margin-top:-20px;padding-top:14px}
+.seg .row{flex-wrap:nowrap}.seg select{flex:0 1 260px;max-width:260px;text-overflow:ellipsis}.seg .t,.seg .x{flex:none}
+@media(max-width:400px){#steps{padding-left:8px;padding-right:8px}}
+@media(max-height:700px){#p-rec{padding-top:12px}#p-rec .in{gap:10px;justify-content:flex-start}#clock{font-size:min(17vw,60px)}#wave{height:44px}#rec{width:124px;height:124px;font-size:19px}}
+@media(max-height:520px) and (max-width:519px){#clock{font-size:44px}#wave{height:26px}#rec{width:104px;height:104px;border-width:5px;font-size:17px}#p-rec .in{gap:8px}#ctl button{min-height:46px}}
+@media(max-height:480px) and (min-width:520px){#head{padding-top:calc(4px + env(safe-area-inset-top));padding-bottom:4px}#head .in{display:flex;gap:12px;align-items:center}#title{order:-1;flex:1}#clock{font-size:40px}#wave{height:22px}#rec{width:104px;height:104px;border-width:5px;font-size:17px}#p-rec .in{gap:8px 16px;flex-flow:row wrap;align-content:flex-start;justify-content:center}#clock,#wave,#recT,#who,#cl{flex:0 0 100%}#p-rec p{max-width:none}#steps{padding-top:4px;padding-bottom:calc(4px + env(safe-area-inset-bottom))}#steps button{min-height:44px}#play{position:static}}
 #qr{max-width:260px;margin:14px auto;background:#fff;border-radius:12px;padding:6px}#qr svg{display:block;width:100%;height:auto}
 </style></head><body>
 <header id="head"><div class="in"><div class="row"><button id="b-list">جلسه‌ها</button><span class="grow"></span><button id="b-info">مشخصات</button><button id="b-set">تنظیمات</button></div>
